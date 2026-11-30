@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como apagar os seus dados do Capio</title>
+  <meta name="description" content="Como apagar os dados do Capio no seu celular, desligar o envio e pedir a exclusão do que já foi enviado.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7EFDF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1611" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="../" aria-label="Capio, página inicial">
+      <img src="../icone.png" alt="" width="40" height="40">
+      <span>Capio</span>
+    </a>
+    <nav aria-label="Páginas do site">
+      <ul>
+        <li><a href="../privacidade/">Privacidade</a></li>
+        <li><a href="./" aria-current="page">Apagar dados</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <h1>Como apagar os seus dados do Capio</h1>
+    <p>O Capio não tem conta, login nem senha. Quase tudo fica só no seu celular. Veja abaixo como apagar cada parte.</p>
+
+    <section class="cartao" aria-labelledby="celular">
+      <h2 id="celular">1. Apagar o que está no celular</h2>
+      <p>A sua lista, as sessões, os horários, o foco e os seus ajustes (como o ícone de acompanhamento e a sua resposta sobre compartilhar o tempo) ficam guardados no celular. O código aleatório também fica salvo no celular, mas uma cópia dele está no Mixpanel e no Supabase (veja o item 3). Para apagar a parte do celular:</p>
+      <ul>
+        <li><strong>Desinstale o Capio</strong>, ou</li>
+        <li>vá em Configurações do Android › Apps › Capio › Armazenamento › <strong>Limpar dados</strong>.</li>
+      </ul>
+      <p class="apoio">Se o backup do Google estiver ligado, pode existir uma cópia no seu Google Drive. Ela é sua e você a apaga lá.</p>
+    </section>
+
+    <section class="cartao" aria-labelledby="parar">
+      <h2 id="parar">2. Parar de enviar</h2>
+      <p>No Capio, vá em <strong>Ajustes › Privacidade</strong> e desligue <strong>"Enviar dados de uso do app"</strong>. O envio para na hora e o app continua funcionando igual.</p>
+      <p>A chave <strong>"Compartilhar o tempo nos apps da lista"</strong>, no mesmo lugar, fica desligada até você dizer sim. Hoje ela só guarda a sua resposta no celular: nenhum tempo dos seus apps é enviado, então não há tempo de app para apagar fora do celular.</p>
+    </section>
+
+    <section class="cartao" aria-labelledby="enviado">
+      <h2 id="enviado">3. Pedir a exclusão do que já foi enviado</h2>
+      <p>Os dados de uso do próprio Capio que já foram enviados (inclusive a sua resposta sobre compartilhar o tempo, se o envio estava ligado) ficam no Mixpanel e no Supabase, ligados a um código aleatório. Para pedir a exclusão, mande um e-mail para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a> com o assunto "Apagar meus dados". É grátis.</p>
+      <p>Apagamos os eventos e o perfil no Mixpanel e o código e os registros de login no Supabase. Respondemos em até 7 dias e dizemos quando a exclusão termina.</p>
+      <p class="destaque">Hoje o app não mostra esse código. Se você não tiver como informá-lo, escreva assim mesmo e a gente busca pelo que for possível. Se o pedido não encontrar os seus dados, a resposta vai explicar.</p>
+    </section>
+
+    <p>Mais detalhes na <a href="../privacidade/">Política de privacidade do Capio</a>.</p>
+  </main>
+
+  <footer class="rodape">
+    <ul>
+      <li><a href="../">Início</a></li>
+      <li><a href="../privacidade/">Política de privacidade</a></li>
+    </ul>
+    <p>Capio · Colio · <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a></p>
+  </footer>
+</body>
+</html>
