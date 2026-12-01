@@ -229,7 +229,7 @@
       <p>Dois serviços recebem dados em nosso nome, como operadores (LGPD, art. 5º, VII). Eles tratam os dados seguindo as nossas instruções e os próprios termos:</p>
       <ul>
         <li><strong>Mixpanel, Inc.</strong>: análise de uso (eventos, dados do aparelho e perfil com datas). <a href="https://mixpanel.com/legal/privacy-policy/" rel="noopener">Política do Mixpanel</a> · <a href="https://mixpanel.com/legal/subprocessor-list/" rel="noopener">empresas que o Mixpanel usa</a>.</li>
-        <li><strong>Supabase, Inc.</strong>: cria o código aleatório da instalação. Junto com ele, o Supabase guarda as datas de criação e de último acesso e registros técnicos de login (com IP). O Capio não guarda nenhum outro dado lá. <a href="https://supabase.com/privacy" rel="noopener">Política do Supabase</a> · <a href="https://supabase.com/legal/customer-resources/subprocessor-list" rel="noopener">empresas que o Supabase usa</a>.</li>
+        <li><strong>Supabase, Inc.</strong>: cria o código aleatório da instalação. Junto com ele, o Supabase guarda a data de criação e registros técnicos de login (com IP). O Capio não guarda nenhum outro dado lá. <a href="https://supabase.com/privacy" rel="noopener">Política do Supabase</a> · <a href="https://supabase.com/legal/customer-resources/subprocessor-list" rel="noopener">empresas que o Supabase usa</a>.</li>
       </ul>
       <p>O Capio é distribuído pelo <strong>Google Play</strong>, que tem a própria política de privacidade para downloads, pagamentos e relatórios da loja.</p>
       <p>Não vendemos, não alugamos e não compartilhamos dados com anunciantes. Só entregamos dados a autoridades quando a lei obrigar.</p>
@@ -248,9 +248,9 @@
       <h2 id="quanto-tempo">8. Por quanto tempo guardamos</h2>
       <ul>
         <li><strong>No seu celular:</strong> até você desinstalar o app ou limpar os dados dele.</li>
-        <li><strong>Eventos no Mixpanel:</strong> até 2 anos; depois, são apagados.</li>
-        <li><strong>Perfil no Mixpanel e código no Supabase:</strong> até 2 anos; depois, são apagados. Ou antes, se você pedir.</li>
-        <li><strong>Registros técnicos de login no Supabase (com IP):</strong> até 2 anos; depois, são apagados. Ou antes, se você pedir.</li>
+        <li><strong>Eventos no Mixpanel:</strong> até 2 anos; depois, o próprio Mixpanel os apaga.</li>
+        <li><strong>Perfil no Mixpanel e código no Supabase:</strong> cada código aleatório vale no máximo 2 anos desde que foi criado. Por volta dos 20 meses, o Capio troca o código por um novo (se o envio estiver ligado). Por volta dos 22 meses, tudo o que está ligado ao código antigo é apagado no Mixpanel e no Supabase, de forma automática. Ou antes, se você pedir.</li>
+        <li><strong>Registros técnicos de login no Supabase (com IP):</strong> são apagados junto com o código. Os registros de sistema do Supabase ficam só por alguns dias.</li>
       </ul>
       <p>Quando a finalidade acabar, apagamos os dados, a não ser que uma lei nos obrigue a guardar.</p>
     </section>
@@ -269,7 +269,7 @@
       </ol>
       <p>Na hora, o Capio para de enviar e apaga os eventos que ainda estavam esperando para sair. Com o botão desligado, o Capio também não cria código aleatório nenhum. Todas as funções do app continuam funcionando.</p>
       <p>A outra chave do mesmo cartão, <strong>"Compartilhar o tempo nos apps da lista"</strong>, já vem desligada e só liga com o seu sim (veja <a href="#compartilhar-tempo">Compartilhar o tempo</a>).</p>
-      <p>Desligar <strong>não apaga</strong> o que já foi enviado antes. O código aleatório continua salvo no celular: se você ligar de novo, os novos eventos voltam com o mesmo código. Para apagar o que já foi enviado, veja abaixo.</p>
+      <p>Desligar <strong>não apaga</strong> o que já foi enviado antes. O código aleatório continua salvo no celular: se você ligar de novo, os novos eventos voltam com o mesmo código, a não ser que ele já tenha passado do prazo da <a href="#quanto-tempo">seção 8</a> (aí o Capio cria um novo). Para apagar o que já foi enviado, veja abaixo.</p>
     </section>
 
     <section aria-labelledby="apagar">
