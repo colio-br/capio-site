@@ -1,3 +1,7 @@
+/* Hallmark · built: the project · redesign: polish · genre: editorial · brand: Capio (src/design/tokens.ts, design system v1.2) · copy: legal text verbatim */
+/* critique: a calm, plain site that has to be trusted with privacy text; the Capi and the app's own warm palette carry it, the type does the rest */
+/* waive 7b (print only: white paper and black ink on the printed page) */
+/* waive 7a (cream base): it is the app's own canvas token, not a default · hard offset shadow on .botao: it is the app's button depth (primary-depth) */
 /* Site do Capio. Cores de src/design/tokens.ts (design system v1.2). Tema claro, com escuro pelo sistema. */
 :root {
   --canvas: #F7EFDF;
@@ -14,6 +18,9 @@
   --lagoa: #A9C9BE;
   --preencher-fundo: #ECE7FB;
   --preencher-texto: #3F3470;
+  --papel: #FFFFFF;
+  --tinta: #000000;
+  --linha-impressa: #999999;
   --fonte-titulo: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fonte-corpo: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light dark;
@@ -40,7 +47,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; accent-color: var(--primary); }
+::selection { background: var(--lagoa); color: var(--ink); }
 
 body {
   margin: 0;
@@ -49,6 +57,8 @@ body {
   font-family: var(--fonte-corpo);
   font-size: 1.0625rem;
   line-height: 1.6;
+  overflow-x: clip;
+  scrollbar-color: var(--control) var(--canvas);
 }
 
 .pular {
@@ -65,6 +75,7 @@ body {
 
 a { color: var(--primary); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 a:hover { text-decoration-thickness: 3px; }
+a:active { color: var(--primary-depth); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 
 .topo, main, .rodape {
@@ -90,7 +101,7 @@ a:hover { text-decoration-thickness: 3px; }
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--fonte-titulo);
   font-weight: 800;
   font-size: 1.375rem;
@@ -99,7 +110,8 @@ a:hover { text-decoration-thickness: 3px; }
 }
 .marca img { width: 40px; height: 40px; border-radius: 12px; }
 .topo nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; }
-.topo nav a { font-weight: 600; font-size: 0.9375rem; }
+/* Área de toque de 44px nos links do topo, sem mudar o tamanho do texto. */
+.topo nav a { font-weight: 600; font-size: 0.9375rem; display: inline-flex; align-items: center; min-height: 44px; }
 
 main { padding-top: 16px; padding-bottom: 40px; }
 
@@ -109,28 +121,51 @@ h1, h2, h3 {
   line-height: 1.15;
   color: var(--ink);
   overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); margin: 16px 0 8px; }
 h2 { font-size: clamp(1.35rem, 4.5vw, 1.6rem); margin: 40px 0 8px; scroll-margin-top: 16px; }
 h3 { font-size: 1.15rem; margin: 24px 0 4px; }
 
-p, li { overflow-wrap: break-word; }
+p, li { overflow-wrap: break-word; text-wrap: pretty; }
 ul, ol { padding-left: 1.25rem; }
-li + li { margin-top: 6px; }
+li + li { margin-top: 8px; }
+.topo nav li + li, .rodape li + li { margin-top: 0; }
 
 .apoio { color: var(--muted); font-size: 0.9375rem; }
 
+/* Abertura: a frase e a Capi grande, lado a lado no computador, a Capi em cima no celular. */
 .hero {
   background: var(--card);
+  color: var(--ink);
   border-radius: 32px;
   padding: 24px 20px;
   margin-top: 8px;
   display: grid;
-  gap: 16px;
+  gap: 20px;
 }
-.hero img { width: 96px; height: 96px; border-radius: 24px; }
-.hero h1 { margin-top: 0; }
-.hero p { margin: 0; }
+.hero-capi { width: 128px; height: 128px; border-radius: 32px; order: -1; }
+.hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.05; }
+.lide { margin: 0; font-size: 1.1875rem; max-width: 34ch; }
+@media (min-width: 640px) {
+  .hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 40px 36px; gap: 32px; }
+  .hero-capi { width: 176px; height: 176px; border-radius: 40px; order: 0; }
+}
+
+/* Como funciona: quatro partes, em duas colunas no computador. */
+.partes { margin: 20px 0 0; display: grid; gap: 20px; }
+.partes div { min-width: 0; }
+.partes dt { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.125rem; line-height: 1.2; }
+.partes dd { margin: 4px 0 0; }
+@media (min-width: 640px) {
+  .partes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }
+}
+
+.dados { padding-left: 1.25rem; }
+.dados li + li { margin-top: 12px; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
+.datas span { display: block; }
 
 .cartao {
   background: var(--card);
@@ -153,9 +188,9 @@ li + li { margin-top: 6px; }
 .resumo ul { margin-bottom: 0; }
 
 .destaque {
-  border-left: 6px solid var(--lagoa);
+  border: 2px solid var(--lagoa);
   background: var(--surface);
-  border-radius: 0 16px 16px 0;
+  border-radius: 16px;
   padding: 12px 16px;
   margin: 16px 0;
 }
@@ -168,18 +203,23 @@ li + li { margin-top: 6px; }
   font-weight: 800;
   font-size: 1.0625rem;
   text-decoration: none;
-  padding: 14px 22px;
+  padding: 12px 24px;
   min-height: 48px;
   border-radius: 16px 18px 14px 15px;
   box-shadow: 0 5px 0 var(--primary-depth);
 }
-.botao:hover { text-decoration: underline; }
+.botao:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+/* Apertar afunda o botão, como no app. */
+.botao:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-depth); }
+@media (prefers-reduced-motion: no-preference) {
+  .botao { transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1); }
+}
 
 .indice ol { margin: 8px 0 0; }
 
 .tabela { width: 100%; overflow-x: auto; margin: 16px 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
-th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+th, td { text-align: left; vertical-align: top; padding: 12px 8px; border-bottom: 1px solid var(--border); }
 th { font-weight: 600; }
 
 /* Tabela vira lista de cartões no celular */
@@ -195,12 +235,12 @@ th { font-weight: 600; }
   background: var(--preencher-fundo);
   color: var(--preencher-texto);
   font-weight: 600;
-  padding: 1px 6px;
+  padding: 0 4px;
   border-radius: 6px;
   border: 1px dashed currentColor;
 }
 
-code { font-size: 0.9em; background: var(--surface); padding: 1px 5px; border-radius: 6px; }
+code { font-size: 0.9em; background: var(--surface); padding: 0 4px; border-radius: 6px; }
 
 .rodape {
   border-top: 1px solid var(--border);
@@ -209,14 +249,18 @@ code { font-size: 0.9em; background: var(--surface); padding: 1px 5px; border-ra
   color: var(--muted);
   font-size: 0.9375rem;
 }
-.rodape ul { list-style: none; padding: 0; margin: 0 0 8px; display: flex; gap: 16px; flex-wrap: wrap; }
+.rodape ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+.rodape ul a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Quem faz o Capio: uma informação por linha. */
+.empresa { margin: 0; }
+.empresa span { display: block; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
 @media print {
-  body { background: #fff; color: #000; }
+  body { background: var(--papel); color: var(--tinta); }
   .topo nav, .pular, .rodape ul { display: none; }
-  .cartao, .resumo, .hero { background: none; border: 1px solid #999; }
+  .cartao, .resumo, .hero { background: none; border: 1px solid var(--linha-impressa); }
 }

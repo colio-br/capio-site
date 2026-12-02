@@ -32,7 +32,15 @@
 
   <main id="conteudo">
     <h1>Como apagar os seus dados do Capio</h1>
-    <p>O Capio não tem conta, login nem senha. Quase tudo fica só no seu celular. Veja abaixo como apagar cada parte.</p>
+    <p>O Capio, da Colio, funciona sem conta. A conta com o Google é opcional. Quase tudo fica só no seu celular. Veja abaixo como apagar cada parte.</p>
+
+    <section class="cartao" aria-labelledby="conta">
+      <h2 id="conta">Apagar a sua conta (se você entrou com o Google)</h2>
+      <p>A conta guarda o e-mail, o nome e a foto da sua conta Google, o código dessa conta no Google, a sua lista de apps com os alvos e registros técnicos de login (com IP). O uso do Capio enviado com o envio ligado fica no Mixpanel, ligado à conta.</p>
+      <p><strong>Pelo app:</strong> vá em <strong>Ajustes › Sua conta</strong> e toque em <strong>“Apagar minha conta”</strong>. Depois de você confirmar, o Capio apaga a conta no Supabase (com a lista guardada nela), pede ao Mixpanel a exclusão dos eventos e do perfil ligados a ela (de todos os celulares em que você entrou com essa conta) e pede ao Google para tirar o acesso do Capio à sua conta Google. No Mixpanel, a exclusão pode levar até 30 dias para terminar. Os registros de sistema do Supabase, que podem ter o seu e-mail e o IP do login, somem sozinhos em até 7 dias. O app continua funcionando sem conta: se “Ajudar a melhorar o Capio” estiver ligado, os próximos eventos vão com um código aleatório novo, sem ligação com a conta apagada. A lista deste celular continua nele. Os outros celulares em que você entrou com a conta saem dela sozinhos na próxima vez que o Capio abrir com internet.</p>
+      <p><strong>Sem o app</strong> (por exemplo, se já desinstalou): mande um e-mail para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a> com o assunto “Apagar minha conta” e o e-mail da conta Google. É grátis. Para proteger a sua conta, podemos confirmar o pedido escrevendo para esse e-mail. Apagamos a conta e tudo o que está ligado a ela, respondemos em até 7 dias e dizemos quando a exclusão termina.</p>
+      <p class="apoio">Desinstalar o Capio ou sair da conta não apaga a conta. Para conferir se o Capio ainda tem acesso à sua conta Google, ou para tirar esse acesso você mesmo, abra <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com</a> e procure o Capio nos apps conectados.</p>
+    </section>
 
     <section class="cartao" aria-labelledby="celular">
       <h2 id="celular">1. Apagar o que está no celular</h2>
@@ -41,20 +49,20 @@
         <li><strong>Desinstale o Capio</strong>, ou</li>
         <li>vá em Configurações do Android › Apps › Capio › Armazenamento › <strong>Limpar dados</strong>.</li>
       </ul>
-      <p class="apoio">Se o backup do Google estiver ligado, pode existir uma cópia no seu Google Drive. Ela é sua e você a apaga lá. O código aleatório não volta de um backup: o Capio cria um novo.</p>
+      <p class="apoio">Se o backup do Google estiver ligado, pode existir uma cópia no seu Google Drive. Ela é sua e você a apaga lá. O código aleatório e a conta não voltam de um backup: o Capio cria um código novo, e para usar a conta é só entrar de novo.</p>
     </section>
 
     <section class="cartao" aria-labelledby="parar">
       <h2 id="parar">2. Parar de enviar</h2>
-      <p>No Capio, vá em <strong>Ajustes › Privacidade</strong> e desligue <strong>"Ajudar a melhorar o Capio"</strong>. O envio para na hora e o app continua funcionando igual.</p>
-      <p>A chave <strong>"Compartilhar o tempo nos apps da lista"</strong>, no mesmo lugar, fica desligada até você dizer sim. Hoje ela só guarda a sua resposta no celular: nenhum tempo dos seus apps é enviado, então não há tempo de app para apagar fora do celular.</p>
+      <p>No Capio, vá em <strong>Ajustes › Privacidade</strong> e desligue <strong>“Ajudar a melhorar o Capio”</strong>. O envio para na hora e o app continua funcionando igual. Com conta, desligar não sai da conta nem a apaga.</p>
+      <p>A chave <strong>“Compartilhar o tempo nos apps da lista”</strong>, no mesmo lugar, fica desligada até você dizer sim. Hoje ela só guarda a sua resposta no celular: nenhum tempo dos seus apps é enviado, então não há tempo de app para apagar fora do celular.</p>
     </section>
 
     <section class="cartao" aria-labelledby="enviado">
-      <h2 id="enviado">3. Pedir a exclusão do que já foi enviado</h2>
-      <p>Os dados de uso do próprio Capio que já foram enviados (inclusive a sua resposta sobre compartilhar o tempo, se o envio estava ligado) ficam no Mixpanel e no Supabase, ligados a um código aleatório.</p>
-      <p><strong>Pelo app:</strong> vá em <strong>Ajustes › Privacidade › "Como seus dados são usados"</strong> e toque em <strong>"Apagar o que já foi enviado"</strong>. Depois de você confirmar, o Capio pede ao Mixpanel a exclusão dos eventos e do perfil e apaga o código no Supabase. No Mixpanel, a exclusão pode levar até 30 dias para terminar. Os seus ajustes não mudam.</p>
-      <p><strong>Por e-mail</strong>, se preferir ou se não estiver mais com o celular: mande para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a> com o assunto "Apagar meus dados". É grátis. Apagamos os eventos e o perfil no Mixpanel e o código e os registros de login no Supabase. Respondemos em até 7 dias e dizemos quando a exclusão termina.</p>
+      <h2 id="enviado">3. Pedir a exclusão do que já foi enviado, sem conta</h2>
+      <p>Os dados de uso do próprio Capio que já foram enviados (inclusive a sua resposta sobre compartilhar o tempo, se o envio estava ligado) ficam no Mixpanel e no Supabase, ligados a um código aleatório. Com conta, eles estão ligados à conta: apague como explicado em <a href="#conta">Apagar a sua conta</a>.</p>
+      <p><strong>Pelo app:</strong> vá em <strong>Ajustes › Privacidade › “Como seus dados são usados”</strong> e toque em <strong>“Apagar o que já foi enviado”</strong>. Depois de você confirmar, o Capio pede ao Mixpanel a exclusão dos eventos e do perfil e apaga o código no Supabase. No Mixpanel, a exclusão pode levar até 30 dias para terminar. Os seus ajustes não mudam.</p>
+      <p><strong>Por e-mail</strong>, se preferir ou se não estiver mais com o celular: mande para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a> com o assunto “Apagar meus dados”. É grátis. Apagamos os eventos e o perfil no Mixpanel e o código e os registros de login no Supabase. Respondemos em até 7 dias e dizemos quando a exclusão termina.</p>
       <p class="destaque">O botão apaga o que foi enviado com o código do celular em que você toca. Pelo e-mail, como o app não mostra esse código, escreva assim mesmo e a gente busca pelo que for possível. Se o pedido não encontrar os seus dados, a resposta vai explicar.</p>
     </section>
 
@@ -66,7 +74,7 @@
       <li><a href="../">Início</a></li>
       <li><a href="../privacidade/">Política de privacidade</a></li>
     </ul>
-    <p>Capio · Colio (MCM ENTERPRISE LTDA, CNPJ 63.802.199/0001-91) · <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a></p>
+    <p class="empresa"><span>Capio, da Colio</span><span>MCM ENTERPRISE LTDA, CNPJ 63.802.199/0001-91</span><span><a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a></span></p>
   </footer>
 </body>
 </html>

@@ -32,27 +32,33 @@
 
   <main id="conteudo">
     <section class="hero" aria-labelledby="titulo">
-      <img src="icone.png" alt="Ícone do Capio: a Capi, uma capivara, num fundo verde-água" width="96" height="96">
-      <h1 id="titulo">Menos tempo nos apps que você escolheu</h1>
-      <p>O Capio é um app para Android. Você escolhe os apps em que quer passar menos tempo. Quando abre um deles, a Capi aparece numa tela rápida, e a decisão é sua: voltar ou entrar por um tempo que você define.</p>
-      <p>Os apps foram feitos para prender a atenção. O Capio só ajuda você a decidir com calma, sem bronca e sem culpa.</p>
+      <div class="hero-texto">
+        <h1 id="titulo">Menos tempo nos apps que você escolheu</h1>
+        <p class="lide">O Capio é um app para Android. Quando você abre um dos apps que escolheu, a Capi aparece, e a decisão é sua.</p>
+      </div>
+      <img class="hero-capi" src="icone.png" alt="Ícone do Capio: a Capi, uma capivara, num fundo verde-água" width="192" height="192">
     </section>
 
     <section class="cartao" aria-labelledby="como">
       <h2 id="como">Como funciona</h2>
-      <ul>
-        <li><strong>Sua lista:</strong> só contam os apps que você marcou. O resto do celular fica como está.</li>
-        <li><strong>Intervenção:</strong> ao abrir um app da lista, a Capi pergunta se você quer mesmo entrar agora.</li>
-        <li><strong>Sessão:</strong> se quiser entrar, você escolhe 5, 10, 15 ou 30 minutos.</li>
-        <li><strong>Foco:</strong> quando precisar, os apps da lista ficam com a Capi pelo tempo que você escolher. Com o Modo Foco Total, o "Não perturbe" do Android liga junto.</li>
-      </ul>
+      <p>Os apps foram feitos para prender a atenção. O Capio só ajuda você a decidir com calma, sem bronca e sem culpa.</p>
+      <dl class="partes">
+        <div><dt>Sua lista</dt><dd>Só contam os apps que você marcou. O resto do celular fica como está.</dd></div>
+        <div><dt>Intervenção</dt><dd>Ao abrir um app da lista, a Capi pergunta se você quer mesmo entrar agora.</dd></div>
+        <div><dt>Sessão</dt><dd>Se quiser entrar, você escolhe 5, 10, 15 ou 30 minutos.</dd></div>
+        <div><dt>Foco</dt><dd>Quando precisar, os apps da lista ficam com a Capi pelo tempo que você escolher. Com o Modo Foco Total, o “Não perturbe” do Android liga junto.</dd></div>
+      </dl>
     </section>
 
     <section class="cartao" aria-labelledby="privacidade">
       <h2 id="privacidade">Seus dados</h2>
-      <p>O que o Capio sabe sobre os seus apps (quais estão na lista e quanto tempo você passa neles) hoje <strong>fica só no seu celular</strong>. Para melhorar o app, enviamos dados de como o próprio Capio é usado, ligados a um código aleatório, sem nome, e-mail ou telefone. Você pode desligar isso em Ajustes. Compartilhar o tempo nos apps da lista é uma pergunta separada, desligada até você dizer sim; hoje nenhum tempo de app é enviado.</p>
-      <p><a class="botao" href="privacidade/">Ler a política de privacidade</a></p>
-      <p><a href="exclusao-de-dados/">Como apagar os seus dados</a></p>
+      <ul class="dados">
+        <li>O tempo que você passa nos seus apps hoje <strong>fica só no seu celular</strong>. A lista de apps também, a não ser que você entre com o Google: aí ela fica guardada na sua conta.</li>
+        <li>Para melhorar o app, enviamos dados de como o próprio Capio é usado, ligados a um código aleatório, sem nome, e-mail ou telefone. Você pode desligar isso em Ajustes.</li>
+        <li>A conta com o Google é opcional. Se você entrar, guardamos o e-mail, o nome e a foto dela e a sua lista de apps, e o uso do Capio passa a ficar ligado à sua conta.</li>
+        <li>Compartilhar o tempo nos apps da lista é uma pergunta separada, desligada até você dizer sim; hoje nenhum tempo de app é enviado.</li>
+      </ul>
+      <p class="acoes"><a class="botao" href="privacidade/">Ler a política de privacidade</a> <a href="exclusao-de-dados/">Como apagar os seus dados</a></p>
     </section>
 
     <section class="cartao" aria-labelledby="contato">
@@ -67,7 +73,7 @@
       <li><a href="privacidade/">Política de privacidade</a></li>
       <li><a href="exclusao-de-dados/">Apagar dados</a></li>
     </ul>
-    <p>Capio · Colio (MCM ENTERPRISE LTDA, CNPJ 63.802.199/0001-91) · <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a></p>
+    <p class="empresa"><span>Capio, da Colio</span><span>MCM ENTERPRISE LTDA, CNPJ 63.802.199/0001-91</span><span><a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a></span></p>
   </footer>
 </body>
 </html>
