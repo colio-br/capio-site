@@ -108,7 +108,20 @@ a:active { color: var(--primary-depth); }
   color: var(--ink);
   text-decoration: none;
 }
-.marca img { width: 40px; height: 40px; border-radius: 12px; }
+.marca img { width: auto; height: 31px; display: block; }
+/* Faixa café do topo, igual à página inicial: o fundo passa da coluna até as bordas da tela. */
+.topo {
+  background: #4A271D;
+  box-shadow: 0 0 0 100vmax #4A271D;
+  clip-path: inset(0 -100vmax);
+  padding-top: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 8px;
+}
+.topo nav a { color: #FFFAF2; text-decoration-color: rgba(247, 239, 223, 0.45); }
+.topo nav a:hover { color: #FFFAF2; text-decoration-color: #D99A61; }
+.topo nav a[aria-current="page"] { text-decoration-color: #D99A61; }
+.topo :focus-visible { outline-color: #D99A61; }
 .topo nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; }
 /* Área de toque de 44px nos links do topo, sem mudar o tamanho do texto. */
 .topo nav a { font-weight: 600; font-size: 0.9375rem; display: inline-flex; align-items: center; min-height: 44px; }
@@ -262,5 +275,7 @@ code { font-size: 0.9em; background: var(--surface); padding: 0 4px; border-radi
 @media print {
   body { background: var(--papel); color: var(--tinta); }
   .topo nav, .pular, .rodape ul { display: none; }
+  .topo { background: none; box-shadow: none; }
+  .marca img { filter: brightness(0); }
   .cartao, .resumo, .hero { background: none; border: 1px solid var(--linha-impressa); }
 }

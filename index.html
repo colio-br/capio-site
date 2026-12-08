@@ -1,79 +1,260 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Capio: menos tempo nos apps que você escolheu</title>
-  <meta name="description" content="O Capio é um app para Android que ajuda você a passar menos tempo nos apps que você mesmo escolheu. A Capi aparece e a decisão é sua.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F7EFDF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1E1611" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/png" href="icone.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="estilo.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capio: o celular chama, você escolhe</title>
+<meta name="description" content="A Capi aparece antes do app que você escolheu usar menos e pergunta se é isso mesmo. Entre na lista de espera do Capio, para Android.">
+<meta name="theme-color" content="#4A271D">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="canonical" href="https://capio.app.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://capio.app.br/">
+<meta property="og:title" content="Capio: o celular chama, você escolhe">
+<meta property="og:description" content="A Capi aparece antes do app que você escolheu usar menos e pergunta se é isso mesmo. Entre na lista de espera.">
+<meta property="og:image" content="https://capio.app.br/artes/capi-onda.webp">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calmo: a página da lista de espera de capio.app.br, como ela seria publicada
+   IDEA a cena da intervenção do app: topo café, onda creme, a Capi subindo de trás da onda
+   PICTURE a Capi 3D v4.1 (templates/capi) espiando por cima da onda, no fim da primeira tela
+   COLOUR café #4A271D no topo, creme #F7EFDF embaixo, lagoa e caramelo de apoio, laranja só no ponto (templates/marca)
+   TYPE Bricolage Grotesque 800 nos títulos + DM Sans no texto (fontes da marca)
+   LAYOUT laptop: texto e formulário à esquerda, Capi à direita sobre a onda; celular: logotipo, título, formulário e a Capi espiando embaixo */
+:root{color-scheme:light;--cafe:#4A271D;--creme:#F7EFDF;--creme-claro:#FFFAF2;--texto:#362018;--laranja:#A13E22;--caramelo:#D99A61;--lagoa:#A9C9BE;--suave:#6E5146;--linha:#E4D6BF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--creme);color:var(--texto);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.topo{background:var(--cafe);color:var(--creme-claro);position:relative;overflow:hidden}
+.topo .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;padding-top:28px}
+.logo{display:block;height:34px;width:auto}
+.texto{padding:44px 0 150px}
+h1{font-size:clamp(40px,5.4vw,64px);margin:0 0 18px;max-width:11ch}
+.linha{font-size:18px;color:var(--creme);max-width:34em;margin:0 0 26px;opacity:.92}
+form{display:flex;flex-wrap:wrap;gap:10px;max-width:470px}
+label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=email]{flex:1 1 230px;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:2px solid transparent;background:var(--creme-claro);color:var(--texto);min-height:54px}
+input[type=email]:focus{outline:none;border-color:var(--caramelo)}
+button,.bt{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:14px 22px;min-height:54px;cursor:pointer;background:var(--caramelo);color:var(--cafe);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.7;cursor:wait}
+button:hover,.bt:hover{filter:brightness(1.06)}
+button:active,.bt:active{transform:translateY(1px)}
+.erro{flex-basis:100%;font-size:14px;color:var(--caramelo);margin:0}
+.lgpd{font-size:14px;color:var(--creme);opacity:.8;margin:14px 0 0;max-width:470px}
+.lgpd a{color:var(--creme-claro)}
+.palco{position:relative;align-self:end;height:100%;min-height:360px}
+.palco img{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:min(440px,100%);height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.25))}
+.onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:120px;display:block;z-index:2}
+.ok{background:rgba(255,250,242,.08);border:1px solid rgba(247,239,223,.25);border-radius:18px;padding:22px;max-width:470px}
+.ok h2{font-size:30px;margin-bottom:8px;outline:none}
+.ok p{margin:0 0 16px;color:var(--creme)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.bt.sec{background:transparent;color:var(--creme-claro);border:2px solid rgba(247,239,223,.45)}
+.selo-x{margin-top:14px;border:2px dashed rgba(247,239,223,.4);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--creme);max-width:470px}
+.copiado{font-size:14px;color:var(--caramelo);margin:10px 0 0;min-height:1.2em}
+.secao{padding-block:clamp(40px,6vw,80px)}
+.secao h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:28px;max-width:16ch}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.passo{background:var(--creme-claro);border:1px solid var(--linha);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cena{height:210px;position:relative;overflow:hidden}
+.cena img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:76%;height:auto}
+.c1{background:var(--lagoa);display:grid;place-items:center}
+.apps{display:grid;grid-template-columns:repeat(3,52px);gap:14px}
+.app{width:52px;height:52px;border-radius:15px;background:var(--creme-claro);position:relative;display:grid;place-items:center}
+.app i{display:block;width:22px;height:22px;border-radius:50%;background:var(--lagoa)}
+.app.q i{border-radius:5px;background:var(--caramelo)}
+.app.t i{width:0;height:0;border-radius:0;background:none;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:20px solid var(--suave)}
+.app.sel{outline:4px solid var(--cafe);outline-offset:3px}
+.app.sel::after{content:'';position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:var(--cafe) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23FFFAF2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.c2{background:var(--cafe)}
+.c2 svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;z-index:2}
+.c2 img{bottom:6px;width:70%}
+.c3{background:#EBDDC5}
+.passo .tx{padding:20px 22px 24px}
+.passo b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;letter-spacing:-.01em;margin-bottom:6px;color:var(--cafe)}
+.passo p{margin:0;color:var(--suave);font-size:16px}
+.estudo{background:var(--cafe);color:var(--creme-claro)}
+.estudo .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.estudo blockquote{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:24ch}
+.estudo .fonte{font-size:15px;color:var(--caramelo);margin-top:14px}
+.estudo .cta{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.duvidas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+details{border-top:1px solid var(--linha);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:16px 36px 16px 0;position:relative;color:var(--cafe)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:26px;font-weight:500;color:var(--laranja)}
+details[open] summary::after{content:'–'}
+details p{margin:0 0 18px;color:var(--suave);max-width:60ch}
+footer{background:var(--cafe);color:var(--creme);font-size:15px;padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-start;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer a{color:var(--creme-claro);text-decoration:none;border-bottom:1px solid rgba(247,239,223,.35)}
+footer small{display:block;font-size:13px;opacity:.75;margin-top:14px}
+.logo-p{height:26px;width:auto;display:block}
+@media(max-width:860px){.passos{grid-template-columns:minmax(0,1fr)}.passo{flex-direction:row}.cena{height:auto;min-height:150px;flex:0 0 40%}.passo .tx{align-self:center}.duvidas{grid-template-columns:minmax(0,1fr);gap:8px}.estudo .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.topo .in{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.texto{padding:30px 0 0}.palco{min-height:250px;height:250px;margin-top:18px}.palco img{width:270px;bottom:6px}.onda{height:80px}h1{font-size:clamp(38px,11vw,50px)}.linha{font-size:17px}}
+@media(max-width:480px){.passo{flex-direction:column}.cena{flex:none;height:170px}.apps{grid-template-columns:repeat(3,46px);gap:12px}.app{width:46px;height:46px}button{width:100%}}
+@media(prefers-reduced-motion:no-preference){.palco img{animation:sobe .9s cubic-bezier(.2,.8,.2,1) both .2s}@keyframes sobe{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}}
+[hidden]{display:none!important}
+.pular{position:absolute;left:-9999px;top:8px;background:var(--creme-claro);color:var(--cafe);padding:10px 14px;border-radius:10px;z-index:9}
+.pular:focus{left:12px}
+.empresa{display:block;font-size:13px;opacity:.75;margin-top:14px}
+</style>
 </head>
 <body>
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topo">
-    <a class="marca" href="./" aria-label="Capio, página inicial">
-      <img src="icone.png" alt="" width="40" height="40">
-      <span>Capio</span>
-    </a>
-    <nav aria-label="Páginas do site">
-      <ul>
-        <li><a href="privacidade/">Privacidade</a></li>
-        <li><a href="exclusao-de-dados/">Apagar dados</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="conteudo">
-    <section class="hero" aria-labelledby="titulo">
-      <div class="hero-texto">
-        <h1 id="titulo">Menos tempo nos apps que você escolheu</h1>
-        <p class="lide">O Capio é um app para Android. Quando você abre um dos apps que escolheu, a Capi aparece, e a decisão é sua.</p>
+<header class="topo">
+  <div class="in">
+    <div class="texto">
+      <img class="logo" src="artes/logo-creme.svg" alt="Capio" width="110" height="35">
+      <div style="height:40px"></div>
+      <h1>O celular chama. Você escolhe.</h1>
+      <p class="linha">A Capi aparece antes do app que você escolheu usar menos e pergunta se é isso mesmo. Chega na Play em breve, para Android.</p>
+      <div id="caixa">
+        <form id="form" novalidate>
+          <label class="sr" for="email">Seu e-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" required>
+          <input type="hidden" id="origem" name="utm_source" value="">
+          <button type="submit">Me avise quando chegar</button>
+          <p class="erro" id="erro" role="alert" hidden>Confere o e-mail? Parece que falta alguma coisa.</p>
+        </form>
+        <p class="lgpd">Usamos seu e-mail só para avisar do Capio. Dá para sair quando quiser. <a href="privacidade/">Política de privacidade</a></p>
       </div>
-      <img class="hero-capi" src="icone.png" alt="Ícone do Capio: a Capi, uma capivara, num fundo verde-água" width="192" height="192">
-    </section>
+      <div id="pronto" class="ok" hidden>
+        <h2 tabindex="-1">Pronto, você está na lista.</h2>
+        <p>Vamos mandar poucos e-mails: a data, o dia em que chegar e só. Enquanto isso:</p>
+        <div class="acoes">
+          <a class="bt" href="https://www.instagram.com/capio.app/">Seguir @capio.app</a>
+          <button type="button" class="bt sec" id="copiar">Copiar o link para alguém</button>
+        </div>
+        <p class="copiado" id="copiado" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="palco" aria-hidden="true"><img src="artes/capi-onda.webp" width="720" height="535" fetchpriority="high" alt=""></div>
+  </div>
+  <svg class="onda" id="onda" viewBox="0 0 1080 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+</header>
 
-    <section class="cartao" aria-labelledby="como">
-      <h2 id="como">Como funciona</h2>
-      <p>Os apps foram feitos para prender a atenção. O Capio só ajuda você a decidir com calma, sem bronca e sem culpa.</p>
-      <dl class="partes">
-        <div><dt>Sua lista</dt><dd>Só contam os apps que você marcou. O resto do celular fica como está.</dd></div>
-        <div><dt>Intervenção</dt><dd>Ao abrir um app da lista, a Capi pergunta se você quer mesmo entrar agora.</dd></div>
-        <div><dt>Sessão</dt><dd>Se quiser entrar, você escolhe 5, 10, 15 ou 30 minutos.</dd></div>
-        <div><dt>Foco</dt><dd>Quando precisar, os apps da lista ficam com a Capi pelo tempo que você escolher. Com o Modo Foco Total, o “Não perturbe” do Android liga junto.</dd></div>
-      </dl>
-    </section>
+<main id="conteudo">
+  <section class="secao">
+    <div class="in">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li class="passo">
+          <div class="cena c1" aria-hidden="true">
+            <div class="apps"><span class="app"><i></i></span><span class="app q sel"><i></i></span><span class="app t"><i></i></span><span class="app t"><i></i></span><span class="app"><i></i></span><span class="app q sel"><i></i></span></div>
+          </div>
+          <div class="tx"><b>Você escolhe os apps</b><p>Só os que você quer usar menos. O resto do celular segue igual.</p></div>
+        </li>
+        <li class="passo">
+          <div class="cena c2" aria-hidden="true"><img src="artes/capi-pergunta.webp" width="420" height="320" loading="lazy" alt=""><svg id="onda2" viewBox="0 0 1080 120" preserveAspectRatio="none"></svg></div>
+          <div class="tx"><b>A Capi aparece antes</b><p>Na hora de abrir um deles, ela pergunta se é isso mesmo.</p></div>
+        </li>
+        <li class="passo">
+          <div class="cena c3" aria-hidden="true"><img src="artes/capi-decide.webp" width="420" height="322" loading="lazy" alt=""></div>
+          <div class="tx"><b>Você decide</b><p>Abrir ou deixar para depois. Sem bronca e sem culpa.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-    <section class="cartao" aria-labelledby="privacidade">
-      <h2 id="privacidade">Seus dados</h2>
-      <ul class="dados">
-        <li>O tempo que você passa nos seus apps hoje <strong>fica só no seu celular</strong>. A lista de apps também, a não ser que você entre com o Google: aí ela fica guardada na sua conta.</li>
-        <li>Para melhorar o app, enviamos dados de como o próprio Capio é usado, ligados a um código aleatório, sem nome, e-mail ou telefone. Você pode desligar isso em Ajustes.</li>
-        <li>A conta com o Google é opcional. Se você entrar, guardamos o e-mail, o nome e a foto dela e a sua lista de apps, e o uso do Capio passa a ficar ligado à sua conta.</li>
-        <li>Compartilhar o tempo nos apps da lista é uma pergunta separada, desligada até você dizer sim; hoje nenhum tempo de app é enviado.</li>
-      </ul>
-      <p class="acoes"><a class="botao" href="privacidade/">Ler a política de privacidade</a> <a href="exclusao-de-dados/">Como apagar os seus dados</a></p>
-    </section>
+  <section class="secao estudo">
+    <div class="in">
+      <div>
+        <blockquote>Uma pausa curta antes de abrir um app fez as pessoas abrirem menos.</blockquote>
+        <p class="fonte">PNAS, 2023</p>
+      </div>
+      <div class="cta"><a class="bt" href="#form">Entrar na lista</a></div>
+    </div>
+  </section>
 
-    <section class="cartao" aria-labelledby="contato">
-      <h2 id="contato">Contato</h2>
-      <p>Dúvidas, sugestões ou pedidos sobre os seus dados: <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a>.</p>
-      <p class="apoio">O Capio mede tempo de uso; não é tratamento nem diagnóstico.</p>
-    </section>
-  </main>
+  <section class="secao">
+    <div class="in duvidas">
+      <h2>Perguntas</h2>
+      <div>
+        <details><summary>É só para Android?</summary><p>Por enquanto, sim. O Capio chega primeiro na Play, para Android.</p></details>
+        <details><summary>Quando chega?</summary><p>Logo depois da aprovação na Play. Quem está na lista recebe a data por e-mail.</p></details>
+        <details><summary>O Capio bloqueia apps?</summary><p>Não. A Capi aparece antes do app que você escolheu e pergunta se é isso mesmo. Quem decide é você.</p></details>
+        <details><summary>Que dados o app usa?</summary><p>O tempo que você passa nos seus apps fica só no seu celular. A conta com o Google é opcional. Tudo o que o app guarda, e para quê, está na <a href="privacidade/">política de privacidade</a>; para apagar seus dados, veja <a href="exclusao-de-dados/">como apagar</a>.</p></details>
+        <details><summary>O que vocês fazem com meu e-mail?</summary><p>Só usamos para avisar do Capio: a data e o dia em que chegar na Play. Para sair da lista, responda qualquer e-mail nosso ou escreva para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a>.</p></details>
+        <details><summary>Quanto custa?</summary><p>O Capio tem uma versão grátis, em que a Capi cuida de um app. Para ela cuidar de mais apps, existe o Capio Completo, uma assinatura opcional que você pode testar de graça antes.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <footer class="rodape">
-    <ul>
-      <li><a href="privacidade/">Política de privacidade</a></li>
-      <li><a href="exclusao-de-dados/">Apagar dados</a></li>
-    </ul>
-    <p class="empresa"><span>Capio, da Colio</span><span>MCM ENTERPRISE LTDA, CNPJ 63.802.199/0001-91</span><span><a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a></span></p>
-  </footer>
-</body>
-</html>
+<footer>
+  <div class="in">
+    <div><img class="logo-p" src="artes/logo-creme.svg" alt="Capio" width="82" height="26"><small class="empresa">Capio, da Colio · MCM ENTERPRISE LTDA, CNPJ 63.802.199/0001-91</small><small>Android é uma marca da Google LLC.</small></div>
+    <nav aria-label="Rodapé">
+      <a href="https://www.instagram.com/capio.app/">Instagram @capio.app</a>
+      <a href="https://www.tiktok.com/@capio.app">TikTok @capio.app</a>
+      <a href="https://www.youtube.com/@appdacapi">YouTube @appdacapi</a>
+      <a href="privacidade/">Política de privacidade</a>
+      <a href="exclusao-de-dados/">Exclusão de dados</a>
+      <a href="mailto:contato@colio.com.br">contato@colio.com.br</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const onda = (svg, cor, amp) => {
+    const W = 1080, pts = [];
+    for (let x = 0; x <= W; x += 12) pts.push(x + ',' + (60 - amp * Math.sin(Math.PI * x / W * 1.15 + 0.35)).toFixed(1));
+    svg.innerHTML = '<polygon fill="' + cor + '" points="' + pts.join(' ') + ' 1080,121 0,121"/>';
+  };
+  onda(document.getElementById('onda'), '#F7EFDF', 34);
+  onda(document.getElementById('onda2'), '#FFFAF2', 30);
+
+  const q = new URLSearchParams(location.search);
+  document.getElementById('origem').value = (q.get('utm_source') || 'direto').slice(0, 60);
+
+  const SUPABASE = 'https://abtvsnjhxpqkpnmoobzt.supabase.co/rest/v1/rpc/entrar_lista_espera';
+  const CHAVE = 'sb_publishable_fJje-87n44TaZRopSu0T_w_os1CK2Ju';
+  const botao = document.querySelector('#form button[type=submit]');
+  const enviar = async v => {
+    botao.disabled = true; botao.textContent = 'Enviando...';
+    try {
+      const r = await fetch(SUPABASE, {method: 'POST', headers: {'apikey': CHAVE, 'Content-Type': 'application/json'}, body: JSON.stringify({p_email: v, p_origem: document.getElementById('origem').value})});
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('caixa').hidden = true;
+      document.getElementById('pronto').hidden = false;
+      document.getElementById('pronto').querySelector('h2').focus();
+    } catch (err) {
+      erro.textContent = mensagemErro(err);
+      erro.hidden = false;
+    } finally {
+      botao.disabled = false; botao.textContent = 'Me avise quando chegar';
+    }
+  };
+  const mensagemErro = err => String(err.message) === '400' ? 'Confere o e-mail? Parece que falta alguma coisa.' : 'Não deu para enviar agora. Tenta de novo em instantes.';
+  const form = document.getElementById('form');
+  const email = document.getElementById('email');
+  const erro = document.getElementById('erro');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { erro.hidden = false; email.focus(); return; }
+    erro.hidden = true;
+    enviar(v);
+  });
+  email.addEventListener('input', () => { erro.hidden = true; erro.textContent = 'Confere o e-mail? Parece que falta alguma coisa.'; });
+
+  document.getElementById('copiar').addEventListener('click', async () => {
+    const msg = document.getElementById('copiado');
+    try { await navigator.clipboard.writeText('https://capio.app.br'); msg.textContent = 'Link copiado: capio.app.br'; }
+    catch (err) { msg.textContent = 'O link é capio.app.br'; }
+  });
+}
+</script>
+
+</body></html>

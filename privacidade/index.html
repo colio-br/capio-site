@@ -19,8 +19,7 @@
 
   <header class="topo">
     <a class="marca" href="../" aria-label="Capio, página inicial">
-      <img src="../icone.png" alt="" width="40" height="40">
-      <span>Capio</span>
+      <img src="../artes/logo-creme.svg" alt="" width="99" height="31">
     </a>
     <nav aria-label="Páginas do site">
       <ul>
@@ -32,7 +31,7 @@
 
   <main id="conteudo">
     <h1>Política de privacidade do Capio</h1>
-    <p class="apoio datas"><span>Vigente desde 30/11/2026</span> <span>Última atualização: 02/12/2026</span></p>
+    <p class="apoio datas"><span>Vigente desde 30/11/2026</span> <span>Última atualização: 08/12/2026</span></p>
     <p>Esta política vale para o app <strong>Capio</strong>, para Android, e para este site. Ela explica, em palavras simples, o que o Capio usa, o que fica só no seu celular, o que é enviado para fora dele e o que você pode fazer.</p>
 
     <section class="resumo" aria-labelledby="resumo">
@@ -43,7 +42,7 @@
         <li><strong>Esse envio vem ligado e você pode desligar</strong> em Ajustes › Privacidade › “Ajudar a melhorar o Capio”.</li>
         <li><strong>A conta com o Google é opcional.</strong> Ela é oferecida na primeira tela do app. Se você entrar, guardamos no Supabase o e-mail, o nome e a foto da sua conta Google e a sua lista de apps com os alvos, e o uso do Capio (com o envio ligado) passa a ficar ligado à sua conta. Sem conta, o app funciona igual (veja <a href="#conta">Conta com o Google</a>).</li>
         <li><strong>“Compartilhar o tempo nos apps da lista” é uma pergunta separada</strong>, que fica desligada até você dizer sim. Hoje, o Capio só guarda a sua resposta e, se o envio acima estiver ligado, envia qual foi a resposta. Nenhum tempo de app é enviado ainda (veja <a href="#compartilhar-tempo">Compartilhar o tempo</a>).</li>
-        <li><strong>Quem recebe:</strong> o Mixpanel (análise de uso) e o Supabase (cria o código aleatório e guarda a conta, se você tiver uma). Não vendemos dados e o Capio não tem anúncios.</li>
+        <li><strong>Quem recebe:</strong> o Mixpanel (análise de uso), o Supabase (cria o código aleatório, guarda a conta, se você tiver uma, e o e-mail de quem entra na lista de espera do site) e o RevenueCat (confere a assinatura do Capio Completo com o Google Play). Não vendemos dados e o Capio não tem anúncios.</li>
         <li><strong>Para apagar:</strong> o que está no celular, desinstale o app ou limpe os dados dele. O que já foi enviado, toque em “Apagar o que já foi enviado” em Ajustes › Privacidade › “Como seus dados são usados”, ou mande um e-mail para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a>. Com conta, toque em “Apagar minha conta” em Ajustes › Sua conta.</li>
       </ul>
     </section>
@@ -214,6 +213,16 @@
         <li>Para apagar a conta, veja a <a href="#apagar">seção 11</a>.</li>
       </ul>
 
+      <h3 id="assinatura">Capio Completo (assinatura)</h3>
+      <p>Grátis, a Capi cuida de 1 app da sua lista. O <strong>Capio Completo</strong> é uma assinatura (mensal ou anual) que libera todos. A compra é feita pelo <strong>Google Play</strong>, que cobra, guarda a forma de pagamento e manda o recibo. O Capio nunca vê o seu cartão, o seu Pix nem os dados de pagamento.</p>
+      <ul>
+        <li><strong>Quem confere a assinatura:</strong> o <strong>RevenueCat</strong>. Toda vez que o Capio abre, mesmo sem assinatura, ele pergunta ao RevenueCat se esta instalação tem o Capio Completo. Na primeira vez, ele também pede ao Google Play as compras do Capio feitas com a conta Google do celular, para devolver uma assinatura que você já tinha (“restaurar compra”). Isso acontece mesmo com “Ajudar a melhorar o Capio” desligado, porque é o que faz a assinatura funcionar.</li>
+        <li><strong>O que vai para o RevenueCat:</strong> um código aleatório criado por ele no celular (sem ligação com o código das métricas nem com a sua conta do Capio), as compras do Capio no Google Play (qual plano, preço e moeda, datas de compra, de renovação e de fim, se está no teste grátis, se foi cancelada, o número do pedido e o código da compra no Google Play), o país da loja, o modelo do aparelho, as versões do Android, do Capio e da biblioteca do RevenueCat, e o endereço IP da conexão.</li>
+        <li><strong>O que não vai:</strong> a sua lista de apps, o tempo nos apps, os horários, o seu e-mail, nome ou foto, nem o código das métricas.</li>
+        <li><strong>No Mixpanel</strong> (se “Ajudar a melhorar o Capio” estiver ligado) vão só eventos como “viu a tela do Capio Completo”, “assinou” e qual plano, sem preço e sem o número do pedido.</li>
+        <li>Para cancelar, use a página de assinaturas do Google Play. Para apagar o que está no RevenueCat, veja a <a href="#apagar">seção 11</a>.</li>
+      </ul>
+
       <h3>Os estudos do começo do app</h3>
       <p>No começo, a Capi mostra alguns estudos. O botão “Ver o estudo” abre o artigo no navegador do celular, fora do Capio: primeiro um endereço doi.org, que leva ao site da revista que publicou o artigo. O Capio não envia nada nessa hora. Esses sites recebem o acesso como qualquer site (com o IP e o navegador) e têm as próprias regras de privacidade.</p>
 
@@ -236,18 +245,20 @@
         <li><strong>Dados de uso do Capio</strong> (os eventos e os dados técnicos da seção 4): a base legal é o legítimo interesse (LGPD, art. 7º, IX, e art. 10). Enviamos só o necessário para essa finalidade, sem nada sobre os seus outros apps. Como essa base não é o consentimento, você tem o <strong>direito de se opor</strong>: é só desligar <strong>“Ajudar a melhorar o Capio”</strong> em Ajustes, e o envio para na hora. O evento com a sua resposta sobre compartilhar o tempo (só a escolha) faz parte desses dados e segue a mesma regra.</li>
         <li><strong>Compartilhar o tempo nos apps da lista:</strong> a base legal é o <strong>seu consentimento</strong> (LGPD, art. 7º, I, e art. 8º). Ele só é dado quando você toca em “Compartilhar” ou liga a chave em Ajustes. Você pode <strong>revogar</strong> o consentimento a qualquer momento, sem custo, desligando a chave “Compartilhar o tempo nos apps da lista” (art. 8º, § 5º). Hoje nenhum tempo de app é enviado (veja <a href="#compartilhar-tempo">Compartilhar o tempo</a>).</li>
         <li><strong>Conta com o Google:</strong> a base legal é a execução do serviço que você mesmo pediu ao entrar (LGPD, art. 7º, V). Os dados da conta (e-mail, nome, foto e o código da conta Google) e a lista guardada nela servem só para você entrar, continuar na conta e levar a sua lista para outro celular. Ligar o uso do Capio à conta faz parte dos dados de uso do primeiro item e segue a mesma base (legítimo interesse): se você desligar “Ajudar a melhorar o Capio”, nada é enviado, mesmo com conta. Se não quiser a conta, é só não entrar, ou apagar a conta quando quiser.</li>
+        <li><strong>Capio Completo:</strong> quando você assina, a base legal é a execução do contrato que você fez ao assinar (LGPD, art. 7º, V): sem conferir a compra, não dá para liberar o que você pagou. Para quem não assina, a conferência na abertura do app (que não tem nada sobre você além do código aleatório do RevenueCat e dos dados técnicos) se apoia no legítimo interesse (art. 7º, IX): é ela que devolve uma assinatura já feita, por exemplo depois de reinstalar o app.</li>
       </ul>
       <p>Não usamos esses dados para publicidade, não fazemos perfil de comportamento para vender e não tomamos decisões automáticas sobre você.</p>
     </section>
 
     <section aria-labelledby="com-quem">
       <h2 id="com-quem">6. Com quem os dados são compartilhados</h2>
-      <p>Dois serviços recebem dados em nosso nome, como operadores (LGPD, art. 5º, VII). Eles tratam os dados seguindo as nossas instruções e os próprios termos:</p>
+      <p>Três serviços recebem dados em nosso nome, como operadores (LGPD, art. 5º, VII). Eles tratam os dados seguindo as nossas instruções e os próprios termos:</p>
       <ul>
         <li><strong>Mixpanel, Inc.</strong>: análise de uso (eventos, dados do aparelho e perfil com datas). <a href="https://mixpanel.com/legal/privacy-policy/" rel="noopener">Política do Mixpanel</a> · <a href="https://mixpanel.com/legal/subprocessor-list/" rel="noopener">empresas que o Mixpanel usa</a>.</li>
-        <li><strong>Supabase, Inc.</strong>: cria o código aleatório da instalação e, se você entrar com o Google, guarda a sua conta (e-mail, nome, foto e o código da conta Google) e a lista de apps com os alvos. Junto, o Supabase guarda as datas de criação e de último acesso e registros técnicos de login (com IP). O Capio não guarda nenhum outro dado lá. <a href="https://supabase.com/privacy" rel="noopener">Política do Supabase</a> · <a href="https://supabase.com/legal/customer-resources/subprocessor-list" rel="noopener">empresas que o Supabase usa</a>.</li>
+        <li><strong>Supabase, Inc.</strong>: cria o código aleatório da instalação e, se você entrar com o Google, guarda a sua conta (e-mail, nome, foto e o código da conta Google) e a lista de apps com os alvos. Junto, o Supabase guarda as datas de criação e de último acesso e registros técnicos de login (com IP). Guarda também o e-mail de quem entra na <a href="#lista-de-espera">lista de espera</a> do site. O Capio não guarda nenhum outro dado lá. <a href="https://supabase.com/privacy" rel="noopener">Política do Supabase</a> · <a href="https://supabase.com/legal/customer-resources/subprocessor-list" rel="noopener">empresas que o Supabase usa</a>.</li>
+        <li><strong>RevenueCat, Inc.</strong>: confere e guarda as assinaturas do Capio Completo feitas pelo Google Play (veja <a href="#assinatura">Capio Completo</a>). <a href="https://www.revenuecat.com/privacy/" rel="noopener">Política do RevenueCat</a> · <a href="https://www.revenuecat.com/subprocessors/" rel="noopener">empresas que o RevenueCat usa</a>.</li>
       </ul>
-      <p>O Capio é distribuído pelo <strong>Google Play</strong>, que tem a própria política de privacidade para downloads, pagamentos e relatórios da loja.</p>
+      <p>O Capio é distribuído pelo <strong>Google Play</strong>, que tem a própria política de privacidade para downloads, pagamentos e relatórios da loja. Na assinatura do Capio Completo, quem cobra é o Google Play, que trata os seus dados de pagamento pela própria política; o Capio recebe do Google só a confirmação da compra (pelo RevenueCat) e relatórios de vendas.</p>
       <p>Se você entrar com o Google, o login é feito pelo <strong>Google</strong> (Google LLC), que é o responsável pela sua conta Google e trata esses dados pela <a href="https://policies.google.com/privacy" rel="noopener">própria política</a>.</p>
       <p>Não vendemos, não alugamos e não compartilhamos dados com anunciantes. Só entregamos dados a autoridades quando a lei obrigar.</p>
     </section>
@@ -257,8 +268,9 @@
       <ul>
         <li><strong>Mixpanel:</strong> Estados Unidos.</li>
         <li><strong>Supabase:</strong> Estados Unidos (Virgínia). O Supabase pode acessar dados a partir de outros países para suporte e operação.</li>
+        <li><strong>RevenueCat:</strong> Estados Unidos.</li>
       </ul>
-      <p>Como os dados vão para os Estados Unidos, isso é uma transferência internacional (LGPD, art. 33). Ela é feita para esses dois operadores, que tratam os dados seguindo os próprios acordos de tratamento de dados, e se apoia no art. 33 da LGPD. Os dados da conta com o Google vão para o Supabase porque isso é preciso para a conta que você pediu funcionar (art. 33, IX). Você pode pedir mais informações sobre isso pelo nosso e-mail.</p>
+      <p>Como os dados vão para os Estados Unidos, isso é uma transferência internacional (LGPD, art. 33). Ela é feita para esses três operadores, que tratam os dados seguindo os próprios acordos de tratamento de dados, e se apoia no art. 33 da LGPD. Os dados da conta com o Google vão para o Supabase e os da assinatura vão para o RevenueCat porque isso é preciso para a conta e a assinatura que você pediu funcionarem (art. 33, IX). Você pode pedir mais informações sobre isso pelo nosso e-mail.</p>
     </section>
 
     <section aria-labelledby="quanto-tempo">
@@ -268,6 +280,8 @@
         <li><strong>Eventos no Mixpanel:</strong> até 2 anos; depois, o próprio Mixpanel os apaga.</li>
         <li><strong>Perfil no Mixpanel e código no Supabase, sem conta:</strong> cada código aleatório vale no máximo 2 anos desde que foi criado. Por volta dos 20 meses, o Capio troca o código por um novo (se o envio estiver ligado). Por volta dos 22 meses, tudo o que está ligado ao código antigo é apagado no Mixpanel e no Supabase, de forma automática. Ou antes, se você pedir.</li>
         <li><strong>Com conta:</strong> a conta no Supabase (e-mail, nome, foto, o código da conta Google e a lista com os alvos) e o perfil no Mixpanel ficam enquanto a conta existir, até você apagar a conta (veja a <a href="#apagar">seção 11</a>). O código da conta não é trocado nem apagado aos 2 anos. Os eventos no Mixpanel seguem a regra de cima: até 2 anos.</li>
+        <li><strong>No RevenueCat:</strong> as compras e o código aleatório dele ficam enquanto o Capio usar o RevenueCat, para que uma assinatura possa ser conferida e restaurada, ou até você pedir para apagar (veja a <a href="#apagar">seção 11</a>). Os registros de pagamento ficam com o Google Play, pelas regras dele.</li>
+        <li><strong>Lista de espera do site:</strong> até você pedir para sair, ou no máximo 6 meses depois de o Capio chegar na Play (veja <a href="#lista-de-espera">Lista de espera</a>).</li>
         <li><strong>Registros técnicos de login no Supabase (com IP):</strong> são apagados junto com o código ou com a conta. Com conta, se você sair da conta com internet, o login deste celular também sai do Supabase. Se sair sem internet, esse registro fica lá até você apagar a conta. Os registros de sistema do Supabase, que podem ter o seu e-mail e o IP do login, somem sozinhos em até 7 dias.</li>
       </ul>
       <p>Quando a finalidade acabar, apagamos os dados, a não ser que uma lei nos obrigue a guardar.</p>
@@ -306,6 +320,8 @@
       <p>Com conta, o botão “Apagar o que já foi enviado” não aparece: tudo é apagado por “Apagar minha conta”.</p>
       <h3>No Mixpanel e no Supabase, sem conta</h3>
       <p>No Capio, vá em <strong>Ajustes › Privacidade › “Como seus dados são usados”</strong> e toque em <strong>“Apagar o que já foi enviado”</strong>. Depois de você confirmar, o Capio pede ao Mixpanel a exclusão dos eventos e do perfil ligados ao código deste celular e apaga esse código no Supabase. Em seguida, o celular esquece o código: se “Ajudar a melhorar o Capio” continuar ligado, os próximos eventos vão com um código novo. No Mixpanel, a exclusão pode levar até 30 dias para terminar. Os seus ajustes não mudam.</p>
+      <h3>No RevenueCat (assinatura)</h3>
+      <p>O botão do app não apaga o que está no RevenueCat. Para isso, mande um e-mail para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a> com o número do pedido do Google Play (começa com “GPA.”, está no recibo que o Google manda por e-mail e em play.google.com, em Pagamentos e assinaturas). Apagamos o que o RevenueCat guarda sobre essa compra. Se a assinatura ainda estiver valendo, o Capio vai conferir de novo com o Google Play na próxima vez que abrir e ela volta para o RevenueCat: para parar de vez, cancele a assinatura no Google Play antes. Cancelar ou apagar não devolve o que já foi pago; reembolsos seguem as regras do Google Play.</p>
       <p>Se preferir, ou se não estiver mais com o celular, mande um e-mail para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a> pedindo a exclusão. Não cobramos nada. Se você tem conta, diga o e-mail da conta Google: apagamos a conta e tudo o que está ligado a ela. Para proteger a sua conta, podemos confirmar o pedido escrevendo para esse e-mail.</p>
       <p class="destaque">O botão só apaga o que foi enviado com o código do celular em que você toca. Pelo e-mail, sem conta, como o app não mostra o código aleatório e não pedimos nome nem e-mail, escreva assim mesmo e a gente busca pelo que for possível. Se o pedido não encontrar os seus dados, a resposta vai explicar.</p>
       <p>Veja também a página <a href="../exclusao-de-dados/">Como apagar os seus dados</a>.</p>
@@ -353,7 +369,11 @@
 
     <section aria-labelledby="site">
       <h2 id="site">16. Este site</h2>
-      <p>Este site não usa cookies, não tem anúncios e não usa ferramenta de análise. As fontes das letras são carregadas do Google Fonts, que recebe o seu IP ao baixar as fontes (<a href="https://policies.google.com/privacy" rel="noopener">política do Google</a>). O site fica hospedado no GitHub Pages, do GitHub, Inc. (Estados Unidos), que recebe o seu IP para entregar a página e pode guardar registros técnicos de acesso (<a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">política do GitHub</a>).</p>
+      <p>Este site não usa cookies, não tem anúncios e não usa ferramenta de análise.</p>
+      <h3 id="lista-de-espera">Lista de espera</h3>
+      <p>Se você deixar o seu e-mail na página inicial para saber quando o Capio chegar, ele vai para o Supabase, junto com a data e, se o link que você abriu tiver, a origem dele (por exemplo, “instagram”). O Supabase também recebe o seu IP ao enviar. Usamos esse e-mail só para avisar do Capio: a data e o dia em que chegar na Play. Ele não é ligado ao app nem à conta com o Google, e ninguém de fora consegue ler a lista. A base legal é o seu consentimento (LGPD, art. 7º, I), dado ao enviar o e-mail. Para sair da lista, responda qualquer e-mail nosso ou escreva para <a href="mailto:privacidade@colio.com.br">privacidade@colio.com.br</a>: apagamos o e-mail. Sem pedido, apagamos a lista inteira até 6 meses depois de o Capio chegar na Play.</p>
+      <h3>Fontes e hospedagem</h3>
+      <p> As fontes das letras são carregadas do Google Fonts, que recebe o seu IP ao baixar as fontes (<a href="https://policies.google.com/privacy" rel="noopener">política do Google</a>). O site fica hospedado no GitHub Pages, do GitHub, Inc. (Estados Unidos), que recebe o seu IP para entregar a página e pode guardar registros técnicos de acesso (<a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">política do GitHub</a>).</p>
     </section>
 
     <section aria-labelledby="mudancas">
